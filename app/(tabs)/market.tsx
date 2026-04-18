@@ -105,6 +105,12 @@ export default function MarketScreen() {
             <TouchableOpacity onPress={() => router.push(`/(tabs)/provider/${item.vendorId}`)}>
                <Text style={styles.vendorName}>Visitar Distribuidor ✓</Text>
             </TouchableOpacity>
+
+            <View style={styles.escrowBadge}>
+               <MaterialIcons name="security" size={10} color="#10B981" style={{marginRight: 2}}/>
+               <Text style={styles.escrowBadgeText}>Compra Protegida por Glow</Text>
+            </View>
+
             <Text style={styles.price}>${item.price.toLocaleString()}</Text>
 
             <TouchableOpacity style={styles.buyButton} onPress={() => addToCart(item, 1)}>
@@ -265,6 +271,21 @@ const styles = StyleSheet.create({
     fontSize: 16,
     fontWeight: 'bold',
     marginBottom: 12,
+  },
+  escrowBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: 'rgba(16, 185, 129, 0.1)',
+    alignSelf: 'flex-start',
+    paddingHorizontal: 4,
+    paddingVertical: 2,
+    borderRadius: 4,
+    marginBottom: 6,
+  },
+  escrowBadgeText: {
+    color: '#10B981',
+    fontSize: 8,
+    fontWeight: 'bold',
   },
   buyButton: {
     flexDirection: 'row',

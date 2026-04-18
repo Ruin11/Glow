@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, StyleSheet, FlatList, Image, TouchableOpacity, TextInput, ScrollView } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
+import { useRouter } from 'expo-router';
 import { useFavorites } from '../../context/FavoritesContext';
 import { useRole } from '../../context/RoleContext';
 
@@ -10,6 +11,7 @@ export const CLIENT_DATA_MOCK = [
 ];
 
 const ClientFeed = () => {
+  const router = useRouter();
   const [searchQuery, setSearchQuery] = useState('');
   const { favorites, toggleFavorite } = useFavorites();
 
@@ -30,7 +32,7 @@ const ClientFeed = () => {
             </View>
           )}
         </View>
-        <TouchableOpacity style={styles.bookButton}>
+        <TouchableOpacity style={styles.bookButton} onPress={() => router.push(`/booking/${item.id}`)}>
           <Text style={styles.bookButtonText}>Reservar</Text>
         </TouchableOpacity>
       </View>
@@ -60,11 +62,17 @@ const ClientFeed = () => {
 };
 
 const ProfessionalFeed = () => {
+  const { isPro } = useRole();
+  const router = useRouter();
+
   return (
     <ScrollView style={styles.container}>
       <View style={styles.headerDashboard}>
-        <Text style={styles.dashGreeting}>Hola, Sofía 💅</Text>
-        <Text style={styles.dashSub}>Tu resumen de hoy</Text>
+        <View style={{flexDirection: 'row', alignItems: 'center'}}>
+           <Text style={styles.dashGreeting}>Hola, Sofía 💅</Text>
+           {isPro && <MaterialIcons name="diamond" size={24} color="#C084FC" style={{marginLeft: 8, marginBottom: 4}} />}
+        </View>
+        <Text style={styles.dashSub}>{isPro ? 'GlowPro Activado - 0% Comisiones' : 'Tu resumen de hoy'}</Text>
       </View>
 
       <View style={styles.statsRow}>
@@ -116,43 +124,46 @@ const ProviderFeed = () => {
     <ScrollView style={styles.container}>
       <View style={styles.headerDashboard}>
         <Text style={styles.dashGreeting}>Panel Mayorista 📦</Text>
-        <Text style={styles.dashSub}>Distribuidora Oficial Glow</Text>
+        <Text style={styles.dashSub}>Glow Supplies Oficial</Text>
       </View>
 
       <View style={styles.statsRow}>
         <View style={[styles.statBox, { borderColor: '#10B981', flex: 1 }]}>
-          <Text style={styles.statBoxTitle}>Ventas Semanales</Text>
-          <Text style={[styles.statBoxNumber, { color: '#10B981' }]}>$485.000</Text>
+          <Text style={styles.statBoxTitle}>Ventas Mes Actual</Text>
+          <Text style={[styles.statBoxNumber, { color: '#10B981' }]}>$4.200.000</Text>
         </View>
       </View>
       
       <View style={styles.statsRow}>
-        <View style={[styles.statBox, { borderColor: '#888' }]}>
-          <Text style={styles.statBoxTitle}>Pedidos Pendientes</Text>
-          <Text style={[styles.statBoxNumber, { color: '#fff' }]}>12</Text>
-        </View>
-        <View style={[styles.statBox, { borderColor: '#888' }]}>
-          <Text style={styles.statBoxTitle}>Stock Crítico</Text>
-          <Text style={[styles.statBoxNumber, { color: '#ff4757' }]}>3 Items</Text>
+        <View style={[styles.statBox, { borderColor: '#ff9f43', flex: 1 }]}>
+          <View style={{flexDirection: 'row', alignItems: 'center'}}>
+             <MaterialIcons name="lock-clock" size={16} color="#ff9f43" style={{marginRight: 4, marginBottom: 8}}/>
+             <Text style={styles.statBoxTitle}>Saldo a Liquidar (Escrow)</Text>
+          </View>
+          <Text style={[styles.statBoxNumber, { color: '#ff9f43' }]}>$315.000</Text>
+          <Text style={{color: '#888', fontSize: 10, marginTop: 4}}>Se liberará al confirmar entregas</Text>
         </View>
       </View>
 
       <View style={styles.sectionPro}>
-        <Text style={styles.sectionTitle}>Acciones Rápidas</Text>
+        <Text style={styles.sectionTitle}>Envíos & Logística Nacional</Text>
         
         <TouchableOpacity style={styles.actionBlock}>
             <MaterialIcons name="local-shipping" size={24} color="#10B981" />
-            <Text style={styles.actionBlockText}>Gestionar Envíos y Entregas</Text>
+            <Text style={styles.actionBlockText}>Generar Etiquetas (Andreani/Correo)</Text>
         </TouchableOpacity>
+
+        <View style={{height: 16}}/>
+        <Text style={styles.sectionTitle}>Gestión de Mercado Glow</Text>
         
         <TouchableOpacity style={styles.actionBlock}>
             <MaterialIcons name="inventory" size={24} color="#10B981" />
-            <Text style={styles.actionBlockText}>Actualizar Catálogo (Mercado Glow)</Text>
+            <Text style={styles.actionBlockText}>Consultar Stock Disponible</Text>
         </TouchableOpacity>
         
         <TouchableOpacity style={styles.actionBlock}>
-            <MaterialIcons name="campaign" size={24} color="#10B981" />
-            <Text style={styles.actionBlockText}>Crear Promoción a Profesionales</Text>
+            <MaterialIcons name="account-balance" size={24} color="#10B981" />
+            <Text style={styles.actionBlockText}>Liquidaciones e Historial Escrow</Text>
         </TouchableOpacity>
       </View>
     </ScrollView>

@@ -16,6 +16,8 @@ export default function RootLayout() {
               <Stack.Screen name="(tabs)" />
               <Stack.Screen name="edit-profile" options={{ presentation: 'modal' }} />
               <Stack.Screen name="provider-catalog" />
+              <Stack.Screen name="booking/[id]" />
+              <Stack.Screen name="membership" options={{ presentation: 'modal' }} />
             </Stack>
           </CatalogProvider>
         </CartProvider>

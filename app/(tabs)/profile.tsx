@@ -7,7 +7,7 @@ import { useRole } from '../../context/RoleContext';
 
 const ConsumerProfile = () => {
   const router = useRouter();
-  const { role } = useRole();
+  const { role, isPro } = useRole();
 
   const openQRScanner = () => {
     // Lógica para abrir el escáner QR de validación y liberar pago escrow
@@ -25,13 +25,11 @@ const ConsumerProfile = () => {
             <MaterialIcons name="edit" size={16} color="#fff" />
           </TouchableOpacity>
         </View>
-        <Text style={styles.userName}>{role === 'Profesional' ? 'Sofía Martinez' : 'María Cliente'}</Text>
+        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+          <Text style={styles.userName}>{role === 'Profesional' ? 'Sofía Martinez' : 'María Cliente'}</Text>
+          {role === 'Profesional' && isPro && <MaterialIcons name="diamond" size={20} color="#C084FC" style={{marginLeft: 8}} />}
+        </View>
         <Text style={styles.userEmail}>{role === 'Profesional' ? 'sofia@glow.com' : 'maria@example.com'}</Text>
-        
-        <TouchableOpacity style={styles.switchRoleButton} onPress={() => router.push('/roles')}>
-          <MaterialIcons name="swap-horiz" size={16} color="#C084FC" style={{marginRight: 6}} />
-          <Text style={styles.switchRoleText}>Cambiar de Rol</Text>
-        </TouchableOpacity>
       </View>
 
       <View style={styles.statsContainer}>
@@ -46,10 +44,30 @@ const ConsumerProfile = () => {
       </View>
 
       {role === 'Profesional' ? (
-        <TouchableOpacity style={styles.qrButton} onPress={openQRScanner}>
-          <MaterialIcons name="qr-code-scanner" size={24} color="#fff" style={styles.qrIcon} />
-          <Text style={styles.qrButtonText}>Escáner QR (Validar Turno)</Text>
-        </TouchableOpacity>
+        <View>
+          <TouchableOpacity 
+             style={[styles.qrButton, { backgroundColor: '#111', borderWidth: 1, borderColor: '#333', marginBottom: 0 }]} 
+             onPress={() => router.push('/professional-schedule')}
+          >
+            <MaterialIcons name="event-available" size={24} color="#C084FC" style={styles.qrIcon} />
+            <Text style={[styles.qrButtonText, { color: '#fff' }]}>Mi Agenda (Disponibilidad)</Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity style={[styles.qrButton, { marginTop: 12 }]} onPress={openQRScanner}>
+            <MaterialIcons name="qr-code-scanner" size={24} color="#fff" style={styles.qrIcon} />
+            <Text style={styles.qrButtonText}>Escáner QR (Validar Turno)</Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity 
+             style={[styles.qrButton, { backgroundColor: isPro ? '#333' : '#C084FC', marginTop: 12 }]} 
+             onPress={() => router.push('/membership')}
+          >
+            <MaterialIcons name="diamond" size={24} color={isPro ? "#C084FC" : "#000"} style={styles.qrIcon} />
+            <Text style={[styles.qrButtonText, { color: isPro ? '#C084FC' : '#000' }]}>
+               {isPro ? 'GlowPro Plan Activo' : 'Mejorar a GlowPro (0% Comisión)'}
+            </Text>
+          </TouchableOpacity>
+        </View>
       ) : role === 'Cliente' ? (
         <View style={styles.qrCodeContainer}>
            <Text style={styles.qrCodeText}>Tu Código de Turno</Text>
@@ -107,11 +125,6 @@ const ProviderProfile = () => {
           </View>
           <Text style={styles.userName}>Glow Supplies Oficial</Text>
           <Text style={[styles.userEmail, { color: '#10B981', fontWeight: 'bold' }]}>Vendedor Verificado ✓</Text>
-          
-          <TouchableOpacity style={[styles.switchRoleButton, { borderColor: '#10B981', backgroundColor: 'rgba(16, 185, 129, 0.1)' }]} onPress={() => router.push('/roles')}>
-            <MaterialIcons name="swap-horiz" size={16} color="#10B981" style={{marginRight: 6}} />
-            <Text style={[styles.switchRoleText, { color: '#10B981' }]}>Cambiar de Rol</Text>
-          </TouchableOpacity>
         </View>
   
         <View style={styles.balanceContainer}>
@@ -245,22 +258,6 @@ const styles = StyleSheet.create({
   userEmail: {
     color: '#888',
     fontSize: 14,
-  },
-  switchRoleButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginTop: 16,
-    paddingHorizontal: 16,
-    paddingVertical: 8,
-    borderRadius: 20,
-    borderWidth: 1,
-    borderColor: '#333',
-    backgroundColor: '#111',
-  },
-  switchRoleText: {
-    color: '#C084FC',
-    fontSize: 14,
-    fontWeight: '600',
   },
   statsContainer: {
     flexDirection: 'row',
