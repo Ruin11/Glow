@@ -3,7 +3,7 @@ import * as Notifications from 'expo-notifications';
 import Constants from 'expo-constants';
 import { Platform } from 'react-native';
 import { doc, setDoc } from 'firebase/firestore';
-import { db } from './firebase'; // Asegúrate de que esta ruta sea correcta
+import { db } from '../config/firebase';
 
 export interface PushNotificationState {
   notification?: Notifications.Notification;

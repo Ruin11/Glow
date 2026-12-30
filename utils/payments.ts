@@ -1,9 +1,9 @@
 export interface PayoutCalculation {
   totalAmount: number;
-  reservationFee: number; // 20% Seña pagada por adelantado
-  escrowRemaining: number; // 80% Saldo Escrow
+  reservationFee: number; // 25% Seña pagada por adelantado
+  escrowRemaining: number; // 75% Saldo Escrow
   platformCommission: number; // Retención tecnológica de Glow (15% o 0%)
-  professionalFinalPayout: number; // Ganancia final neta de la profesional
+  professionalFinalPayout: number; // Ganancia final neta del vendedor
 }
 
 /**
@@ -12,8 +12,8 @@ export interface PayoutCalculation {
  * Si es Plan Standard, se retiene el 15% del total del servicio.
  */
 export const calculatePayout = (totalAmount: number, isPro: boolean): PayoutCalculation => {
-  const reservationFee = totalAmount * 0.20;
-  const escrowRemaining = totalAmount * 0.80;
+  const reservationFee = Math.round(totalAmount * 0.25);
+  const escrowRemaining = Math.max(0, totalAmount - reservationFee);
   
   // Lógica Funcional: 15% Comisión sobre Total para Cuentas Base.
   const commissionRate = isPro ? 0.0 : 0.15;

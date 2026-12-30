@@ -1,0 +1,12 @@
+{
+  "ios": {
+    "CFBundleDisplayName": "Noon",
+    "NSCameraUsageDescription": "Noon needs access to your camera to scan appointment QR codes and upload photos of your services or products.",
+    "NSPhotoLibraryUsageDescription": "Noon needs access to your photo library so you can select profile, service, and product images.",
+    "NSLocationWhenInUseUsageDescription": "Noon uses your location to show you nearby professionals, salons, and services.",
+    "NSUserNotificationsUsageDescription": "Enable notifications to know instantly when you receive an appointment, a purchase, or the tracking code for your order."
+  },
+  "android": {
+    "app_name": "Noon"
+  }
+}

@@ -1,29 +1,75 @@
 {
   "expo": {
-    "name": "Glow",
+    "name": "Noon",
+    "slug": "glow",
     "version": "1.0.0",
     "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
-    "scheme": "glow",
+    "icon": "./assets/images/icononoon.png",
+    "scheme": "noon",
     "userInterfaceStyle": "automatic",
-    "newArchEnabled": true,
+    "locales": {
+      "es": "./locales/es.json",
+      "pt": "./locales/pt.json",
+      "en": "./locales/en.json"
+    },
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "ar.com.noonapp",
+      "infoPlist": {
+        "CFBundleDevelopmentRegion": "es",
+        "CFBundleLocalizations": [
+          "es",
+          "pt",
+          "en"
+        ],
+        "NSCameraUsageDescription": "Noon necesita acceso a tu cámara para escanear códigos QR de turnos y subir fotos de tus servicios o productos.",
+        "NSPhotoLibraryUsageDescription": "Noon necesita acceso a tu galería para que puedas seleccionar fotos de perfil, servicios e insumos.",
+        "NSLocationWhenInUseUsageDescription": "Noon utiliza tu ubicación para mostrarte profesionales, salones y servicios cercanos a vos.",
+        "NSUserNotificationsUsageDescription": "Activá las notificaciones para enterarte al instante cuando recibas un turno, una compra o el código de envío de tu pedido.",
+        "LSApplicationQueriesSchemes": [
+          "noon",
+          "whatsapp",
+          "mercadopago",
+          "https",
+          "http"
+        ]
+      }
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
-        "foregroundImage": "./assets/images/android-icon-foreground.png",
-        "backgroundImage": "./assets/images/android-icon-background.png",
-        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+        "backgroundColor": "#FFFFFF",
+        "foregroundImage": "./assets/images/icononoon.png"
       },
-      "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
-      "package": "com.anonymous.Glow"
+      "package": "ar.com.noonapp",
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            {
+              "scheme": "noon",
+              "host": "order-success"
+            },
+            {
+              "scheme": "noon",
+              "host": "checkout"
+            },
+            {
+              "scheme": "noon",
+              "host": "payment-callback"
+            }
+          ],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
+        }
+      ]
     },
     "web": {
-      "output": "static",
-      "favicon": "./assets/images/favicon.png"
+      "output": "single",
+      "favicon": "./assets/images/icononoon.png"
     },
     "plugins": [
       "expo-router",
@@ -38,7 +84,33 @@
             "backgroundColor": "#000000"
           }
         }
-      ]
+      ],
+      "expo-font",
+      "expo-web-browser",
+      "expo-image",
+      "expo-status-bar",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Noon necesita acceso a tu cámara para escanear códigos QR de turnos y subir fotos de tus servicios o productos.",
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Noon utiliza tu ubicación para mostrarte profesionales, salones y servicios cercanos a vos."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Noon necesita acceso a tu galería para que puedas seleccionar fotos de perfil, servicios e insumos.",
+          "cameraPermission": "Noon necesita acceso a tu cámara para escanear códigos QR de turnos y subir fotos de tus servicios o productos.",
+          "microphonePermission": false
+        }
+      ],
+      "./plugins/withAndroidExternalSchemes"
     ],
     "experiments": {
       "typedRoutes": true,
@@ -48,6 +120,7 @@
       "eas": {
         "projectId": "66f7d426-53d5-4531-92fb-3a577ca008a8"
       }
-    }
+    },
+    "owner": "emilio17"
   }
 }

@@ -1,0 +1,12 @@
+{
+  "ios": {
+    "CFBundleDisplayName": "Noon",
+    "NSCameraUsageDescription": "O Noon precisa de acesso à sua câmera para escanear códigos QR de agendamentos e enviar fotos dos seus serviços ou produtos.",
+    "NSPhotoLibraryUsageDescription": "O Noon precisa de acesso à sua galeria para que você possa selecionar fotos de perfil, serviços e produtos.",
+    "NSLocationWhenInUseUsageDescription": "O Noon usa sua localização para mostrar profissionais, salões e serviços próximos a você.",
+    "NSUserNotificationsUsageDescription": "Ative as notificações para saber instantaneamente quando receber um agendamento, uma compra ou o código de rastreamento do seu pedido."
+  },
+  "android": {
+    "app_name": "Noon"
+  }
+}

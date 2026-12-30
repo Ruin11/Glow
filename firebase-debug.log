@@ -1,0 +1,108 @@
+[debug] [2026-12-30T02:32:44.728Z] ----------------------------------------------------------------------
+[debug] [2026-12-30T02:32:44.733Z] Command:       C:\Program Files\nodejs\node.exe C:\Users\Dell\AppData\Roaming\npm\node_modules\firebase-tools\lib\bin\firebase.js emulators:start --only functions
+[debug] [2026-12-30T02:32:44.733Z] CLI Version:   16.0.1
+[debug] [2026-12-30T02:32:44.733Z] Platform:      win32
+[debug] [2026-12-30T02:32:44.734Z] Node Version:  v24.14.1
+[debug] [2026-12-30T02:32:44.734Z] Detected Agent: unknown
+[debug] [2026-12-30T02:32:44.734Z] Time:          Tue Dec 29 2026 23:32:44 GMT-0300 (hora estándar de Argentina)
+[debug] [2026-12-30T02:32:44.735Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-12-30T02:32:44.764Z] >>> [apiv2][query] GET https://firebase-public.firebaseio.com/cli.json [none]
+[debug] [2026-12-30T02:32:54.767Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-12-30T02:32:54.767Z] > authorizing via signed-in user (colemancabj@gmail.com)
+[info] i  emulators: Starting emulators: functions {"metadata":{"emulator":{"name":"hub"},"message":"Starting emulators: functions"}}
+[debug] [2026-12-30T02:32:54.780Z] [logging] Logging Emulator only supports listening on one address (127.0.0.1). Not listening on ::1
+[debug] [2026-12-30T02:32:54.781Z] assigned listening specs for emulators {"user":{"hub":[{"address":"127.0.0.1","family":"IPv4","port":4400},{"address":"::1","family":"IPv6","port":4400}],"ui":[{"address":"127.0.0.1","family":"IPv4","port":4000},{"address":"::1","family":"IPv6","port":4000}],"logging":[{"address":"127.0.0.1","family":"IPv4","port":4500}]},"metadata":{"message":"assigned listening specs for emulators"}}
+[debug] [2026-12-30T02:32:54.795Z] Found emulator hub locator: {"version":"16.0.1","origins":["http://127.0.0.1:4400","http://[::1]:4400"],"pid":24132}
+[debug] [2026-12-30T02:32:54.796Z] Write emulator hub locator at C:\Users\Dell\AppData\Local\Temp\hub-glow-77ada.json
+[debug] [2026-12-30T02:32:54.819Z] [functions] Functions Emulator only supports listening on one address (127.0.0.1). Not listening on ::1
+[debug] [2026-12-30T02:32:54.819Z] [eventarc] Eventarc Emulator only supports listening on one address (127.0.0.1). Not listening on ::1
+[debug] [2026-12-30T02:32:54.819Z] [tasks] Cloud Tasks Emulator only supports listening on one address (127.0.0.1). Not listening on ::1
+[debug] [2026-12-30T02:32:54.820Z] late-assigned ports for functions and eventarc emulators {"user":{"hub":[{"address":"127.0.0.1","family":"IPv4","port":4400},{"address":"::1","family":"IPv6","port":4400}],"ui":[{"address":"127.0.0.1","family":"IPv4","port":4000},{"address":"::1","family":"IPv6","port":4000}],"logging":[{"address":"127.0.0.1","family":"IPv4","port":4500}],"functions":[{"address":"127.0.0.1","family":"IPv4","port":5001}],"eventarc":[{"address":"127.0.0.1","family":"IPv4","port":9299}],"tasks":[{"address":"127.0.0.1","family":"IPv4","port":9499}]},"metadata":{"message":"late-assigned ports for functions and eventarc emulators"}}
+[warn] !  functions: The following emulators are not running, calls to these services from the Functions emulator will affect production: apphosting, auth, firestore, database, hosting, pubsub, storage, dataconnect {"metadata":{"emulator":{"name":"functions"},"message":"The following emulators are not running, calls to these services from the Functions emulator will affect production: \u001b[1mapphosting, auth, firestore, database, hosting, pubsub, storage, dataconnect\u001b[22m"}}
+[debug] [2026-12-30T02:32:55.556Z] <<< [apiv2][status] GET https://firebase-public.firebaseio.com/cli.json 200
+[debug] [2026-12-30T02:32:55.557Z] <<< [apiv2][body] GET https://firebase-public.firebaseio.com/cli.json {"cloudBuildErrorAfter":1594252800000,"cloudBuildWarnAfter":1590019200000,"defaultNode10After":1594252800000,"minVersion":"3.0.5","node8DeploysDisabledAfter":1613390400000,"node8RuntimeDisabledAfter":1615809600000,"node8WarnAfter":1600128000000}
+[debug] [2026-12-30T02:32:57.850Z] defaultcredentials: writing to file C:\Users\Dell\AppData\Roaming\firebase\colemancabj_gmail_com_application_default_credentials.json
+[debug] [2026-12-30T02:32:57.855Z] Setting GAC to C:\Users\Dell\AppData\Roaming\firebase\colemancabj_gmail_com_application_default_credentials.json {"metadata":{"emulator":{"name":"functions"},"message":"Setting GAC to C:\\Users\\Dell\\AppData\\Roaming\\firebase\\colemancabj_gmail_com_application_default_credentials.json"}}
+[debug] [2026-12-30T02:32:57.858Z] Checked if tokens are valid: false, expires at: 1798160558370
+[debug] [2026-12-30T02:32:57.858Z] Checked if tokens are valid: false, expires at: 1798160558370
+[debug] [2026-12-30T02:32:57.858Z] > refreshing access token with scopes: []
+[debug] [2026-12-30T02:32:57.861Z] >>> [apiv2][query] POST https://www.googleapis.com/oauth2/v3/token [none]
+[debug] [2026-12-30T02:32:57.861Z] >>> [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-12-30T02:32:57.978Z] <<< [apiv2][status] POST https://www.googleapis.com/oauth2/v3/token 200
+[debug] [2026-12-30T02:32:57.978Z] <<< [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-12-30T02:32:58.001Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/glow-77ada/adminSdkConfig [none]
+[debug] [2026-12-30T02:32:58.002Z] >>> [apiv2][(partial)header] GET https://firebase.googleapis.com/v1beta1/projects/glow-77ada/adminSdkConfig  x-goog-user-project=glow-77ada
+[debug] [2026-12-30T02:32:58.353Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/glow-77ada/adminSdkConfig 200
+[debug] [2026-12-30T02:32:58.353Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/glow-77ada/adminSdkConfig {"projectId":"glow-77ada","storageBucket":"glow-77ada.firebasestorage.app"}
+[info] i  functions: Watching "C:\Noon\functions" for Cloud Functions... {"metadata":{"emulator":{"name":"functions"},"message":"Watching \"C:\\Noon\\functions\" for Cloud Functions..."}}
+[debug] [2026-12-30T02:32:58.415Z] Validating nodejs source
+[debug] [2026-12-30T02:33:00.585Z] > [functions] package.json contents: {
+  "name": "glow-cloud-functions",
+  "scripts": {
+    "lint": "tslint --project tsconfig.json",
+    "build": "tsc",
+    "serve": "npm run build && firebase serve --only functions",
+    "shell": "npm run build && firebase functions:shell",
+    "start": "npm run shell",
+    "deploy": "firebase deploy --only functions",
+    "logs": "firebase functions:log"
+  },
+  "engines": {
+    "node": "22"
+  },
+  "main": "lib/index.js",
+  "dependencies": {
+    "firebase-admin": "^11.11.1",
+    "firebase-functions": "^7.4.1",
+    "mercadopago": "^2.13.0"
+  },
+  "devDependencies": {
+    "@types/node": "^18.15.11",
+    "typescript": "^5.0.4"
+  },
+  "private": true
+}
+[debug] [2026-12-30T02:33:00.585Z] Building nodejs source
+[debug] [2026-12-30T02:33:00.586Z] Failed to find version of module node: reached end of search path C:\Noon\functions\node_modules
+[warn] !  functions: Your requested "node" version "22" doesn't match your global version "24". Using node@24 from host. 
+[info] i  functions: Loaded environment variables from functions\.env 
+[debug] [2026-12-30T02:33:00.596Z] Could not find functions.yaml. Must use http discovery
+[debug] [2026-12-30T02:33:00.619Z] Found firebase-functions binary at 'C:\Noon\functions\node_modules\.bin\firebase-functions'
+[info] Serving at port 8062
+
+[debug] [2026-12-30T02:33:02.819Z] Got response from /__/functions.yaml {"specVersion":"v1alpha1","endpoints":{"createBookingPayment":{"platform":"gcfv1","labels":{},"availableMemoryMb":null,"timeoutSeconds":null,"minInstances":null,"maxInstances":null,"ingressSettings":null,"serviceAccountEmail":null,"vpc":null,"secretEnvironmentVariables":null,"region":["southamerica-east1"],"callableTrigger":{},"entryPoint":"createBookingPayment"},"mercadoPagoWebhook":{"platform":"gcfv1","availableMemoryMb":null,"timeoutSeconds":null,"minInstances":null,"maxInstances":null,"ingressSettings":null,"serviceAccountEmail":null,"vpc":null,"secretEnvironmentVariables":null,"region":["southamerica-east1"],"httpsTrigger":{},"entryPoint":"mercadoPagoWebhook"},"validateQRAndReleaseEscrow":{"platform":"gcfv1","labels":{},"availableMemoryMb":null,"timeoutSeconds":null,"minInstances":null,"maxInstances":null,"ingressSettings":null,"serviceAccountEmail":null,"vpc":null,"secretEnvironmentVariables":null,"region":["southamerica-east1"],"callableTrigger":{},"entryPoint":"validateQRAndReleaseEscrow"},"createBookingPreference":{"platform":"gcfv1","labels":{},"availableMemoryMb":null,"timeoutSeconds":null,"minInstances":null,"maxInstances":null,"ingressSettings":null,"serviceAccountEmail":null,"vpc":null,"secretEnvironmentVariables":null,"region":["southamerica-east1"],"callableTrigger":{},"entryPoint":"createBookingPreference"},"createPaymentPreference":{"platform":"gcfv1","labels":{},"availableMemoryMb":null,"timeoutSeconds":null,"minInstances":null,"maxInstances":null,"ingressSettings":null,"serviceAccountEmail":null,"vpc":null,"secretEnvironmentVariables":null,"region":["southamerica-east1"],"callableTrigger":{},"entryPoint":"createPaymentPreference"},"createSubscriptionPreference":{"platform":"gcfv1","labels":{},"availableMemoryMb":null,"timeoutSeconds":null,"minInstances":null,"maxInstances":null,"ingressSettings":null,"serviceAccountEmail":null,"vpc":null,"secretEnvironmentVariables":null,"region":["southamerica-east1"],"callableTrigger":{},"entryPoint":"createSubscriptionPreference"},"getMercadoPagoOAuthUrl":{"platform":"gcfv1","labels":{},"availableMemoryMb":null,"timeoutSeconds":null,"minInstances":null,"maxInstances":null,"ingressSettings":null,"serviceAccountEmail":null,"vpc":null,"secretEnvironmentVariables":[{"key":"MP_CLIENT_ID"},{"key":"MP_CLIENT_SECRET"}],"region":["southamerica-east1"],"callableTrigger":{},"entryPoint":"getMercadoPagoOAuthUrl"},"mercadoPagoOAuthCallback":{"platform":"gcfv1","availableMemoryMb":null,"timeoutSeconds":null,"minInstances":null,"maxInstances":null,"ingressSettings":null,"serviceAccountEmail":null,"vpc":null,"secretEnvironmentVariables":[{"key":"MP_CLIENT_ID"},{"key":"MP_CLIENT_SECRET"}],"region":["southamerica-east1"],"httpsTrigger":{},"entryPoint":"mercadoPagoOAuthCallback"},"getProfessionalBusySlots":{"platform":"gcfv1","labels":{},"availableMemoryMb":null,"timeoutSeconds":null,"minInstances":null,"maxInstances":null,"ingressSettings":null,"serviceAccountEmail":null,"vpc":null,"secretEnvironmentVariables":null,"region":["southamerica-east1"],"callableTrigger":{},"entryPoint":"getProfessionalBusySlots"},"onBookingStatusWrite":{"platform":"gcfv1","availableMemoryMb":null,"timeoutSeconds":null,"minInstances":null,"maxInstances":null,"ingressSettings":null,"serviceAccountEmail":null,"vpc":null,"secretEnvironmentVariables":null,"region":["southamerica-east1"],"eventTrigger":{"eventType":"providers/cloud.firestore/eventTypes/document.write","eventFilters":{"resource":"projects/{{ params.PROJECT_ID }}/databases/(default)/documents/bookings/{bookingId}"},"retry":false},"labels":{},"entryPoint":"onBookingStatusWrite"},"onOrderStatusWrite":{"platform":"gcfv1","availableMemoryMb":null,"timeoutSeconds":null,"minInstances":null,"maxInstances":null,"ingressSettings":null,"serviceAccountEmail":null,"vpc":null,"secretEnvironmentVariables":null,"region":["southamerica-east1"],"eventTrigger":{"eventType":"providers/cloud.firestore/eventTypes/document.write","eventFilters":{"resource":"projects/{{ params.PROJECT_ID }}/databases/(default)/documents/orders/{orderId}"},"retry":false},"labels":{},"entryPoint":"onOrderStatusWrite"},"refundMercadoPagoPayment":{"platform":"gcfv1","labels":{},"availableMemoryMb":null,"timeoutSeconds":null,"minInstances":null,"maxInstances":null,"ingressSettings":null,"serviceAccountEmail":null,"vpc":null,"secretEnvironmentVariables":null,"region":["southamerica-east1"],"callableTrigger":{},"entryPoint":"refundMercadoPagoPayment"},"processMercadoPagoRefund":{"platform":"gcfv1","labels":{},"availableMemoryMb":null,"timeoutSeconds":null,"minInstances":null,"maxInstances":null,"ingressSettings":null,"serviceAccountEmail":null,"vpc":null,"secretEnvironmentVariables":null,"region":["southamerica-east1"],"callableTrigger":{},"entryPoint":"processMercadoPagoRefund"},"verifyPaymentByExternalReference":{"platform":"gcfv1","labels":{},"availableMemoryMb":null,"timeoutSeconds":null,"minInstances":null,"maxInstances":null,"ingressSettings":null,"serviceAccountEmail":null,"vpc":null,"secretEnvironmentVariables":null,"region":["southamerica-east1"],"callableTrigger":{},"entryPoint":"verifyPaymentByExternalReference"},"onAuthUserCreate":{"platform":"gcfv1","availableMemoryMb":null,"timeoutSeconds":null,"minInstances":null,"maxInstances":null,"ingressSettings":null,"serviceAccountEmail":null,"vpc":null,"secretEnvironmentVariables":null,"region":["southamerica-east1"],"eventTrigger":{"eventType":"providers/firebase.auth/eventTypes/user.create","eventFilters":{"resource":"projects/glow-77ada"},"retry":false},"labels":{},"entryPoint":"onAuthUserCreate"}},"extensions":{},"requiredAPIs":[]}
+[info] +  functions: Loaded functions definitions from source: createBookingPayment, mercadoPagoWebhook, validateQRAndReleaseEscrow, createBookingPreference, createPaymentPreference, createSubscriptionPreference, getMercadoPagoOAuthUrl, mercadoPagoOAuthCallback, getProfessionalBusySlots, onBookingStatusWrite, onOrderStatusWrite, refundMercadoPagoPayment, processMercadoPagoRefund, verifyPaymentByExternalReference, onAuthUserCreate. {"metadata":{"emulator":{"name":"functions"},"message":"Loaded functions definitions from source: createBookingPayment, mercadoPagoWebhook, validateQRAndReleaseEscrow, createBookingPreference, createPaymentPreference, createSubscriptionPreference, getMercadoPagoOAuthUrl, mercadoPagoOAuthCallback, getProfessionalBusySlots, onBookingStatusWrite, onOrderStatusWrite, refundMercadoPagoPayment, processMercadoPagoRefund, verifyPaymentByExternalReference, onAuthUserCreate."}}
+[info] +  functions[southamerica-east1-createBookingPayment]: http function initialized (http://127.0.0.1:5001/glow-77ada/southamerica-east1/createBookingPayment). {"metadata":{"emulator":{"name":"functions"},"message":"\u001b[1mhttp\u001b[22m function initialized (http://127.0.0.1:5001/glow-77ada/southamerica-east1/createBookingPayment)."}}
+[info] +  functions[southamerica-east1-mercadoPagoWebhook]: http function initialized (http://127.0.0.1:5001/glow-77ada/southamerica-east1/mercadoPagoWebhook). {"metadata":{"emulator":{"name":"functions"},"message":"\u001b[1mhttp\u001b[22m function initialized (http://127.0.0.1:5001/glow-77ada/southamerica-east1/mercadoPagoWebhook)."}}
+[info] +  functions[southamerica-east1-validateQRAndReleaseEscrow]: http function initialized (http://127.0.0.1:5001/glow-77ada/southamerica-east1/validateQRAndReleaseEscrow). {"metadata":{"emulator":{"name":"functions"},"message":"\u001b[1mhttp\u001b[22m function initialized (http://127.0.0.1:5001/glow-77ada/southamerica-east1/validateQRAndReleaseEscrow)."}}
+[info] +  functions[southamerica-east1-createBookingPreference]: http function initialized (http://127.0.0.1:5001/glow-77ada/southamerica-east1/createBookingPreference). {"metadata":{"emulator":{"name":"functions"},"message":"\u001b[1mhttp\u001b[22m function initialized (http://127.0.0.1:5001/glow-77ada/southamerica-east1/createBookingPreference)."}}
+[info] +  functions[southamerica-east1-createPaymentPreference]: http function initialized (http://127.0.0.1:5001/glow-77ada/southamerica-east1/createPaymentPreference). {"metadata":{"emulator":{"name":"functions"},"message":"\u001b[1mhttp\u001b[22m function initialized (http://127.0.0.1:5001/glow-77ada/southamerica-east1/createPaymentPreference)."}}
+[info] +  functions[southamerica-east1-createSubscriptionPreference]: http function initialized (http://127.0.0.1:5001/glow-77ada/southamerica-east1/createSubscriptionPreference). {"metadata":{"emulator":{"name":"functions"},"message":"\u001b[1mhttp\u001b[22m function initialized (http://127.0.0.1:5001/glow-77ada/southamerica-east1/createSubscriptionPreference)."}}
+[info] +  functions[southamerica-east1-getMercadoPagoOAuthUrl]: http function initialized (http://127.0.0.1:5001/glow-77ada/southamerica-east1/getMercadoPagoOAuthUrl). {"metadata":{"emulator":{"name":"functions"},"message":"\u001b[1mhttp\u001b[22m function initialized (http://127.0.0.1:5001/glow-77ada/southamerica-east1/getMercadoPagoOAuthUrl)."}}
+[info] +  functions[southamerica-east1-mercadoPagoOAuthCallback]: http function initialized (http://127.0.0.1:5001/glow-77ada/southamerica-east1/mercadoPagoOAuthCallback). {"metadata":{"emulator":{"name":"functions"},"message":"\u001b[1mhttp\u001b[22m function initialized (http://127.0.0.1:5001/glow-77ada/southamerica-east1/mercadoPagoOAuthCallback)."}}
+[info] +  functions[southamerica-east1-getProfessionalBusySlots]: http function initialized (http://127.0.0.1:5001/glow-77ada/southamerica-east1/getProfessionalBusySlots). {"metadata":{"emulator":{"name":"functions"},"message":"\u001b[1mhttp\u001b[22m function initialized (http://127.0.0.1:5001/glow-77ada/southamerica-east1/getProfessionalBusySlots)."}}
+[info] i  functions[southamerica-east1-onBookingStatusWrite]: function ignored because the firestore emulator does not exist or is not running. {"metadata":{"emulator":{"name":"functions"},"message":"function ignored because the firestore emulator does not exist or is not running."}}
+[info] i  functions[southamerica-east1-onOrderStatusWrite]: function ignored because the firestore emulator does not exist or is not running. {"metadata":{"emulator":{"name":"functions"},"message":"function ignored because the firestore emulator does not exist or is not running."}}
+[info] +  functions[southamerica-east1-refundMercadoPagoPayment]: http function initialized (http://127.0.0.1:5001/glow-77ada/southamerica-east1/refundMercadoPagoPayment). {"metadata":{"emulator":{"name":"functions"},"message":"\u001b[1mhttp\u001b[22m function initialized (http://127.0.0.1:5001/glow-77ada/southamerica-east1/refundMercadoPagoPayment)."}}
+[info] +  functions[southamerica-east1-processMercadoPagoRefund]: http function initialized (http://127.0.0.1:5001/glow-77ada/southamerica-east1/processMercadoPagoRefund). {"metadata":{"emulator":{"name":"functions"},"message":"\u001b[1mhttp\u001b[22m function initialized (http://127.0.0.1:5001/glow-77ada/southamerica-east1/processMercadoPagoRefund)."}}
+[info] +  functions[southamerica-east1-verifyPaymentByExternalReference]: http function initialized (http://127.0.0.1:5001/glow-77ada/southamerica-east1/verifyPaymentByExternalReference). {"metadata":{"emulator":{"name":"functions"},"message":"\u001b[1mhttp\u001b[22m function initialized (http://127.0.0.1:5001/glow-77ada/southamerica-east1/verifyPaymentByExternalReference)."}}
+[debug] [2026-12-30T02:33:05.915Z] addAuthTrigger {"eventTrigger":{"eventType":"providers/firebase.auth/eventTypes/user.create","resource":"projects/glow-77ada"}}
+[info] +  functions[southamerica-east1-onAuthUserCreate]: auth function initialized. {"metadata":{"emulator":{"name":"functions"},"message":"\u001b[1mauth\u001b[22m function initialized."}}
+[debug] [2026-12-30T02:33:05.928Z] Could not find VSCode notification endpoint: TypeError: fetch failed. If you are not running the Firebase SQL Connect VSCode extension, this is expected and not an issue.
+[info] 
+┌─────────────────────────────────────────────────────────────┐
+│ ✔  All emulators ready! It is now safe to connect your app. │
+│ i  View Emulator UI at http://127.0.0.1:4000/               │
+└─────────────────────────────────────────────────────────────┘
+
+┌───────────┬────────────────┬─────────────────────────────────┐
+│ Emulator  │ Host:Port      │ View in Emulator UI             │
+├───────────┼────────────────┼─────────────────────────────────┤
+│ Functions │ 127.0.0.1:5001 │ http://127.0.0.1:4000/functions │
+└───────────┴────────────────┴─────────────────────────────────┘
+  Emulator Hub host: 127.0.0.1 port: 4400
+  Other reserved ports: 4500
+
+Issues? Report them at https://github.com/firebase/firebase-tools/issues and attach the *-debug.log files.
+ 

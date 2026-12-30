@@ -1,0 +1,388 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // =========================================================================
+    // HELPERS DE SEGURIDAD (PRINCIPIO DE MÍNIMO PRIVILEGIO)
+    // =========================================================================
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    function isNonEmptyString(val, maxLen) {
+      return val is string && val.size() >= 1 && val.size() <= maxLen;
+    }
+
+    function isOptionalString(data, field, maxLen) {
+      return !(field in data) || data[field] == null || (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    function isBookingParticipant(data) {
+      return isSignedIn() && (
+        data.get('clientId', '') == request.auth.uid ||
+        data.get('buyerId', '') == request.auth.uid ||
+        data.get('sellerId', '') == request.auth.uid ||
+        data.get('professionalId', '') == request.auth.uid ||
+        data.get('proId', '') == request.auth.uid ||
+        data.get('providerId', '') == request.auth.uid
+      );
+    }
+
+    function isProductOwner(data) {
+      return isSignedIn() && (
+        data.get('sellerId', '') == request.auth.uid ||
+        data.get('vendorId', '') == request.auth.uid ||
+        data.get('ownerId', '') == request.auth.uid ||
+        data.get('uid', '') == request.auth.uid
+      );
+    }
+
+    function isOrderParticipant(data) {
+      return isSignedIn() && (
+        data.get('buyerId', '') == request.auth.uid ||
+        data.get('clientId', '') == request.auth.uid ||
+        data.get('sellerId', '') == request.auth.uid ||
+        data.get('vendorId', '') == request.auth.uid
+      );
+    }
+
+    // =========================================================================
+    // 1. USUARIOS (users/{uid})
+    // - Lectura pública básica para vidriera de profesionales y tiendas.
+    // - Escritura permitida ÚNICAMENTE por el dueño (request.auth.uid == uid).
+    // - Bloquea estrictamente la automodificación de planes pagos y saldos desde el frontend.
+    // =========================================================================
+    match /users/{uid} {
+      allow read: if true;
+
+      allow create: if isOwner(uid)
+        && (request.resource.data.get('plan', 'base') in ['base', 'free'])
+        && (request.resource.data.get('proPlan', 'base') in ['base', 'free'])
+        && (request.resource.data.get('marketPlan', 'base') in ['base', 'market_free'])
+        && request.resource.data.get('isPro', false) == false
+        && request.resource.data.get('balance', 0) == 0
+        && request.resource.data.get('walletBalance', 0) == 0;
+
+      // Permite actualizar perfil al dueño protegiendo planes pagos, comisiones y saldos.
+      // Si el doc fue creado parcialmente sin plan (ej. pushToken), solo permite inicializarlo en 'base'.
+      allow update: if isOwner(uid)
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny([
+          'isPro',
+          'balance',
+          'walletBalance',
+          'commissionRate',
+          'trialEndsAt',
+          'subscriptionStatus',
+          'mpSubscriptionId',
+          'ratingAverage',
+          'ratingSum',
+          'reviewCount',
+          'totalReviews'
+        ])
+        && (
+          !request.resource.data.diff(resource.data).affectedKeys().hasAny(['plan']) ||
+          (!('plan' in resource.data) && request.resource.data.plan == 'base')
+        )
+        && (
+          !request.resource.data.diff(resource.data).affectedKeys().hasAny(['proPlan']) ||
+          (!('proPlan' in resource.data) && request.resource.data.proPlan in ['base', 'free'])
+        )
+        && (
+          !request.resource.data.diff(resource.data).affectedKeys().hasAny(['marketPlan']) ||
+          (!('marketPlan' in resource.data) && request.resource.data.marketPlan in ['base', 'market_free'])
+        );
+
+      allow delete: if isOwner(uid);
+
+      // Subcolección de disponibilidad laboral / horarios del profesional
+      match /schedule/{scheduleId} {
+        allow read: if true;
+        allow write: if isOwner(uid);
+      }
+
+      // Credenciales OAuth de Mercado Pago: estrictamente de solo servidor (Cloud Functions / Admin SDK)
+      match /private/mercadopago {
+        allow read, write: if false;
+      }
+
+      // Subcolección privada (datos fiscales sensibles solo accesibles por el titular)
+      match /private/{docId} {
+        allow read, write: if isOwner(uid) && docId != 'mercadopago';
+      }
+    }
+
+    // Estados temporales anti-CSRF para OAuth de Mercado Pago (solo Cloud Functions / Admin SDK)
+    match /mp_oauth_states/{stateId} {
+      allow read, write: if false;
+    }
+
+    // =========================================================================
+    // 2. SERVICIOS DE ESTÉTICA (services/{serviceId})
+    // =========================================================================
+    match /services/{serviceId} {
+      allow read: if true;
+
+      allow create: if isSignedIn()
+        && (
+          request.resource.data.get('sellerId', '') == request.auth.uid ||
+          request.resource.data.get('professionalId', '') == request.auth.uid
+        )
+        && isNonEmptyString(request.resource.data.get('title', request.resource.data.get('name', '')), 120)
+        && isOptionalString(request.resource.data, 'description', 1000)
+        && request.resource.data.price is number
+        && request.resource.data.price > 0
+        && request.resource.data.price <= 10000000;
+
+      allow update: if isSignedIn()
+        && (
+          resource.data.get('sellerId', '') == request.auth.uid ||
+          resource.data.get('professionalId', '') == request.auth.uid
+        )
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['sellerId', 'professionalId'])
+        && request.resource.data.price is number
+        && request.resource.data.price > 0
+        && request.resource.data.price <= 10000000
+        && isOptionalString(request.resource.data, 'description', 1000);
+
+      allow delete: if isSignedIn()
+        && (
+          resource.data.get('sellerId', '') == request.auth.uid ||
+          resource.data.get('professionalId', '') == request.auth.uid
+        );
+    }
+
+    // =========================================================================
+    // 3. PRODUCTOS NOON MARKET (products/{productId})
+    // - Lectura pública abierta para el catálogo (usuarios autenticados y visitantes).
+    // - Creación autenticada vinculada al dueño (`sellerId`, `vendorId`, `ownerId` o `uid`).
+    // - Edición y borrado restringidos exclusivamente al dueño del producto.
+    // =========================================================================
+    match /products/{productId} {
+      allow read: if true;
+
+      allow create: if isProductOwner(request.resource.data)
+        && isNonEmptyString(request.resource.data.get('title', request.resource.data.get('name', '')), 120)
+        && isOptionalString(request.resource.data, 'description', 1000)
+        && request.resource.data.price is number
+        && request.resource.data.price > 0
+        && request.resource.data.price <= 10000000
+        && request.resource.data.get('stock', 0) is int
+        && request.resource.data.get('stock', 0) >= 0
+        && request.resource.data.get('stock', 0) <= 100000;
+
+      allow update: if isProductOwner(resource.data)
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['sellerId', 'vendorId', 'ownerId', 'uid'])
+        && (
+          !request.resource.data.diff(resource.data).affectedKeys().hasAny(['price']) ||
+          (
+            request.resource.data.price is number &&
+            request.resource.data.price > 0 &&
+            request.resource.data.price <= 10000000
+          )
+        )
+        && (
+          !request.resource.data.diff(resource.data).affectedKeys().hasAny(['stock']) ||
+          (
+            request.resource.data.stock is int &&
+            request.resource.data.stock >= 0 &&
+            request.resource.data.stock <= 100000
+          )
+        )
+        && isOptionalString(request.resource.data, 'description', 1000);
+
+      allow delete: if isProductOwner(resource.data);
+    }
+
+    // =========================================================================
+    // 4. RESERVAS DE TURNOS (bookings/{bookingId})
+    // - Lectura y actualización exclusivas para clientId o sellerId/professionalId.
+    // - Prohíbe alterar precios (totalAmount, depositAmount) o paymentStatus desde el cliente.
+    // =========================================================================
+    match /bookings/{bookingId} {
+      allow read: if isBookingParticipant(resource.data);
+
+      allow create: if isSignedIn()
+        && request.resource.data.get('clientId', '') == request.auth.uid
+        && request.resource.data.get('totalAmount', request.resource.data.get('serviceTotalPrice', 0)) is number
+        && request.resource.data.get('totalAmount', request.resource.data.get('serviceTotalPrice', 0)) > 0
+        && request.resource.data.get('depositAmount', 0) is number
+        && request.resource.data.get('depositAmount', 0) > 0
+        && !(request.resource.data.get('paymentStatus', 'PENDING') in ['APPROVED', 'PAID', 'REFUNDED']);
+
+      allow update: if isBookingParticipant(resource.data)
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny([
+          'clientId',
+          'buyerId',
+          'sellerId',
+          'professionalId',
+          'proId',
+          'totalAmount',
+          'serviceTotalPrice',
+          'basePrice',
+          'depositAmount',
+          'depositHold',
+          'platformFee',
+          'paymentStatus',
+          'mpPaymentId',
+          'paymentId',
+          'refundId',
+          'refundedAmount'
+        ]);
+
+      allow delete: if false;
+    }
+
+    // =========================================================================
+    // 4B. DISPONIBILIDAD HORARIA PÚBLICA (availability/{proId}/slots/{slotId})
+    // - Contiene ÚNICAMENTE bloques horarios ocupados ({ date, startTime, endTime, duration, status }) sin PII.
+    // - Lectura pública para que cualquier cliente consulte horarios ocupados sin leer `bookings`.
+    // - Escritura bloqueada desde el cliente (actualizado exclusivamente por Cloud Functions / Admin SDK).
+    // =========================================================================
+    match /availability/{proId} {
+      allow read: if true;
+      allow write: if false;
+
+      match /slots/{slotId} {
+        allow read: if true;
+        allow write: if false;
+      }
+    }
+
+    // =========================================================================
+    // 5. ÓRDENES DE COMPRA NOON MARKET (orders/{orderId})
+    // - Lectura y actualización exclusivas para buyerId/clientId o sellerId.
+    // - Prohíbe alterar montos (totalAmount) o estados de pago (paymentStatus) desde el cliente.
+    // =========================================================================
+    match /orders/{orderId} {
+      allow read: if isOrderParticipant(resource.data);
+
+      allow create: if isSignedIn()
+        && (
+          request.resource.data.get('buyerId', '') == request.auth.uid ||
+          request.resource.data.get('clientId', '') == request.auth.uid
+        )
+        && request.resource.data.get('totalAmount', 0) is number
+        && request.resource.data.get('totalAmount', 0) > 0
+        && !(request.resource.data.get('paymentStatus', 'PENDING') in ['APPROVED', 'PAID', 'REFUNDED']);
+
+      allow update: if isOrderParticipant(resource.data)
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny([
+          'buyerId',
+          'clientId',
+          'sellerId',
+          'vendorId',
+          'totalAmount',
+          'amount',
+          'subtotal',
+          'platformFee',
+          'paymentStatus',
+          'mpPaymentId',
+          'paymentId',
+          'refundId',
+          'refundedAmount'
+        ]);
+
+      allow delete: if false;
+    }
+
+    // =========================================================================
+    // 6. REEMBOLSOS, TRANSACCIONES Y MOVIMIENTOS DE BILLETERA
+    // - Lectura estricta solo al clientId/buyerId o sellerId dueño de la operación.
+    // - Escritura directa bloqueada desde el cliente (solo Cloud Functions / Admin SDK).
+    // =========================================================================
+    match /refunds/{refundId} {
+      allow read: if isSignedIn() && (
+        resource.data.get('clientId', '') == request.auth.uid ||
+        resource.data.get('buyerId', '') == request.auth.uid ||
+        resource.data.get('sellerId', '') == request.auth.uid
+      );
+      allow create, update, delete: if false;
+    }
+
+    match /transactions/{transactionId} {
+      allow read: if isSignedIn() && (
+        resource.data.get('clientId', '') == request.auth.uid ||
+        resource.data.get('buyerId', '') == request.auth.uid ||
+        resource.data.get('sellerId', '') == request.auth.uid ||
+        resource.data.get('userId', '') == request.auth.uid
+      );
+      allow create, update, delete: if false;
+    }
+
+    match /wallet_movements/{movementId} {
+      allow read: if isSignedIn() && (
+        resource.data.get('sellerId', '') == request.auth.uid ||
+        resource.data.get('userId', '') == request.auth.uid ||
+        resource.data.get('clientId', '') == request.auth.uid
+      );
+      allow create, update, delete: if false;
+    }
+
+    // =========================================================================
+    // 7. RESEÑAS VERIFICADAS (reviews/{reviewId})
+    // - Creación solo autenticados, calificación estricta 1..5 y texto sanitizado <= 600 chars.
+    // - Prohibido editar o borrar reseñas ajenas (el profesional/vendedor solo puede responder una vez o reportar).
+    // =========================================================================
+    match /reviews/{reviewId} {
+      allow read: if true;
+
+      allow create: if isSignedIn()
+        && (
+          request.resource.data.get('clientId', '') == request.auth.uid ||
+          request.resource.data.get('authorId', '') == request.auth.uid
+        )
+        && request.resource.data.rating is number
+        && request.resource.data.rating >= 1
+        && request.resource.data.rating <= 5
+        && isOptionalString(request.resource.data, 'comment', 600);
+
+      allow update: if isSignedIn()
+        && (
+          resource.data.get('targetId', '') == request.auth.uid ||
+          resource.data.get('professionalId', '') == request.auth.uid ||
+          resource.data.get('sellerId', '') == request.auth.uid
+        )
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'sellerReply',
+          'sellerReplyAt',
+          'reported',
+          'reportedAt'
+        ])
+        && isOptionalString(request.resource.data, 'sellerReply', 600);
+
+      allow delete: if false;
+    }
+
+    // =========================================================================
+    // 8. NOTIFICACIONES EN TIEMPO REAL (notifications/{notificationId})
+    // - Lectura y marcado como leída (read: true) permitidos ÚNICAMENTE al destinatario (recipientId o userId).
+    // =========================================================================
+    match /notifications/{notificationId} {
+      allow read: if isSignedIn() && (
+        resource.data.recipientId == request.auth.uid ||
+        resource.data.userId == request.auth.uid
+      );
+
+      allow create: if isSignedIn()
+        && request.resource.data.senderId == request.auth.uid
+        && isNonEmptyString(request.resource.data.get('recipientId', ''), 128)
+        && isNonEmptyString(request.resource.data.get('title', ''), 160)
+        && isOptionalString(request.resource.data, 'body', 600)
+        && request.resource.data.get('read', false) == false;
+
+      allow update: if isSignedIn()
+        && (
+          resource.data.recipientId == request.auth.uid ||
+          resource.data.userId == request.auth.uid
+        )
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read', 'readAt'])
+        && request.resource.data.read == true;
+
+      allow delete: if false;
+    }
+  }
+}
