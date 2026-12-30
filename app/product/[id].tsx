@@ -25,7 +25,11 @@ import { GlobalHeader } from '../../components/GlobalHeader';
 import { ItemImagePicker } from '../../components/ItemImagePicker';
 import { formatE164Phone } from '../../utils/whatsapp';
 import { handleSafeClose } from '../../utils/navigation';
-import { resolveItemImageUrl, uploadItemImage } from '../../services/mediaUploadService';
+import {
+  DEFAULT_PRODUCT_PLACEHOLDER,
+  resolveItemImageUrl,
+  uploadItemImage,
+} from '../../services/mediaUploadService';
 
 const PRODUCT_CATEGORIES = [
   'Insumos Uñas',
@@ -129,7 +133,7 @@ export default function ProductDetailScreen() {
           sellerName: data.sellerName || 'Vendedor Noon',
           sellerPhone: data.sellerPhone || '',
           pickupAddress: data.pickupAddress || data.address || '',
-          imageUrl: imagesArray[0] || '',
+          imageUrl: imagesArray[0] || null,
           image: imagesArray[0] || '',
           images: imagesArray,
           isActive: data.isActive !== false && !data.paused,
@@ -219,9 +223,9 @@ export default function ProductDetailScreen() {
     try {
       setIsSubmitting(true);
       const currentUid = auth.currentUser?.uid || user?.uid || '';
-      let finalImg = initialEditImageUrl || '';
+      let finalImg: string | null = initialEditImageUrl || null;
       if (editImageUri === null) {
-        finalImg = '';
+        finalImg = null;
       } else if (editImageUri !== initialEditImageUrl) {
         setIsUploadingImage(true);
         try {
@@ -240,7 +244,7 @@ export default function ProductDetailScreen() {
         description: editDescription.trim() || '',
         category: editCategory || 'General',
         imageUrl: finalImg,
-        image: finalImg,
+        image: finalImg ?? '',
         images: finalImg ? [finalImg] : [],
         updatedAt: serverTimestamp(),
       });
@@ -285,8 +289,8 @@ export default function ProductDetailScreen() {
         vendorId: product.sellerId || 'v1',
         sellerId: product.sellerId,
         sellerName: sellerInfo.name,
-        imageUrl: resolveItemImageUrl(product) || '',
-        image: resolveItemImageUrl(product) || '',
+        imageUrl: resolveItemImageUrl(product),
+        image: resolveItemImageUrl(product) ?? '',
         images: product.images,
         stock: product.stock,
         description: product.description,
@@ -354,22 +358,11 @@ export default function ProductDetailScreen() {
       <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
         {/* Galería / Foto Principal */}
         <View style={[styles.imageCard, { backgroundColor: colors.cardBackground, borderColor: colors.border }]}>
-          {activeImage ? (
-            <Image source={{ uri: activeImage }} style={styles.mainImage} resizeMode="cover" />
-          ) : (
-            <View
-              style={[
-                styles.mainImage,
-                {
-                  backgroundColor: '#FBF7F2',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                },
-              ]}
-            >
-              <MaterialIcons name="shopping-bag" size={56} color={colors.textSecondary} />
-            </View>
-          )}
+          <Image
+            source={activeImage ? { uri: activeImage } : DEFAULT_PRODUCT_PLACEHOLDER}
+            style={styles.mainImage}
+            resizeMode="cover"
+          />
           <View
             style={[
               styles.typeBadge,

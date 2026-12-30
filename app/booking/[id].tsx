@@ -31,6 +31,7 @@ import { safeOnSnapshot } from '../../utils/safeFirestore';
 
 import { openWhatsAppContact } from '../../utils/whatsapp';
 import { handleSafeClose } from '../../utils/navigation';
+import { DEFAULT_SERVICE_PLACEHOLDER } from '../../services/mediaUploadService';
 import { auth, db } from '../../config/firebase';
 import { doc, onSnapshot, getDoc, setDoc, updateDoc, serverTimestamp, increment, collection, query, where, Timestamp } from 'firebase/firestore';
 import { RatingModal } from '../../components/RatingModal';
@@ -942,22 +943,10 @@ export default function BookingScreen() {
 
       <ScrollView style={styles.content} showsVerticalScrollIndicator={false}>
         <View style={[styles.serviceCard, { backgroundColor: colors.cardBackground, borderColor: colors.border }]}>
-          {imageUrl ? (
-            <Image source={{ uri: imageUrl }} style={styles.serviceImage} />
-          ) : (
-            <View
-              style={[
-                styles.serviceImage,
-                {
-                  backgroundColor: '#FBF7F2',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                },
-              ]}
-            >
-              <MaterialIcons name="spa" size={30} color={colors.primary} />
-            </View>
-          )}
+          <Image
+            source={imageUrl ? { uri: imageUrl } : DEFAULT_SERVICE_PLACEHOLDER}
+            style={styles.serviceImage}
+          />
           <View style={styles.serviceInfo}>
             <Text style={[styles.serviceTitle, { color: colors.textPrimary }]}>{serviceName}</Text>
             <Text style={[styles.serviceProfessional, { color: colors.textSecondary }]}>

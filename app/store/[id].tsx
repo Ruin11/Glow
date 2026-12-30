@@ -186,7 +186,7 @@ export default function StorefrontScreen() {
           const isActive = data.isActive !== false && !data.paused;
           if (!isActive) return;
 
-          const resolvedImg = resolveItemImageUrl(data) || '';
+          const resolvedImg = resolveItemImageUrl(data);
           const cleanPrice =
             typeof data.price === 'number'
               ? data.price
@@ -206,7 +206,7 @@ export default function StorefrontScreen() {
             sellerName: data.sellerName || storeInfo.storeName,
             sellerPhone: data.sellerPhone || '',
             imageUrl: resolvedImg,
-            image: resolvedImg,
+            image: resolvedImg ?? '',
             images:
               Array.isArray(data.images) && data.images.filter(Boolean).length > 0
                 ? data.images.filter(Boolean)

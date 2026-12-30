@@ -26,7 +26,12 @@ import { useTheme } from '../../context/ThemeContext';
 import { useAuth } from '../../context/AuthContext';
 import { GlobalHeader } from '../../components/GlobalHeader';
 import { ItemImagePicker } from '../../components/ItemImagePicker';
-import { resolveItemImageUrl, uploadItemImage } from '../../services/mediaUploadService';
+import {
+  getProductImageSource,
+  getServiceImageSource,
+  resolveItemImageUrl,
+  uploadItemImage,
+} from '../../services/mediaUploadService';
 import {
   UnifiedSearchBar,
   CategoryChip,
@@ -81,7 +86,7 @@ export interface ExploreFeedItem {
   reviewCount: number;
   latitude?: number | null;
   longitude?: number | null;
-  imageUrl?: string;
+  imageUrl?: string | null;
   image: string;
   safeSpace: boolean;
   premium: boolean;
@@ -333,7 +338,7 @@ const ClientFeed = () => {
               reviewCount: count,
               latitude: exactCoords?.latitude ?? resolvedCoords?.latitude ?? null,
               longitude: exactCoords?.longitude ?? resolvedCoords?.longitude ?? null,
-              imageUrl: d?.photoURL || d?.profileImage || '',
+              imageUrl: d?.photoURL || d?.profileImage || null,
               image: d?.photoURL || d?.profileImage || '',
               safeSpace: true,
               premium: planMap[uDoc.id] === 'studio',
@@ -426,8 +431,8 @@ const ClientFeed = () => {
             longitude: data.location?.lng ?? data.longitude ?? rawAddr.lng ?? rawAddr.longitude ?? null,
             addressText: data.addressText || '',
             hideExactDept: Boolean(data.hideExactDept),
-            imageUrl: resolveItemImageUrl(data) || '',
-            image: resolveItemImageUrl(data) || '',
+            imageUrl: resolveItemImageUrl(data),
+            image: resolveItemImageUrl(data) ?? '',
             safeSpace: data.safeSpace ?? true,
             premium: data.premium ?? true,
             city: sCity,
@@ -760,22 +765,7 @@ const ClientFeed = () => {
           onPress={() => handleSalonPress(targetProId)}
           style={styles.imageWrapper}
         >
-          {resolveItemImageUrl(item) ? (
-            <Image source={{ uri: resolveItemImageUrl(item)! }} style={styles.image} />
-          ) : (
-            <View
-              style={[
-                styles.image,
-                {
-                  backgroundColor: '#FBF7F2',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                },
-              ]}
-            >
-              <MaterialIcons name="spa" size={44} color={colors.primary} />
-            </View>
-          )}
+          <Image source={getServiceImageSource(item)} style={styles.image} />
           {itemPlanConfig.badgeLabel && (
             <View
               style={[
@@ -1267,7 +1257,7 @@ const ProfessionalFeed = () => {
             duration: Number(data.duration) || 60,
             time: data.time || `${data.duration || 60} min`,
             category: data.category || 'Estética',
-            imageUrl: resolveItemImageUrl(data) || '',
+            imageUrl: resolveItemImageUrl(data),
             isActive: data.isActive !== false,
           });
         });
@@ -1374,32 +1364,16 @@ const ProfessionalFeed = () => {
                 style={[styles.proServiceCard, { backgroundColor: colors.cardBackground, borderColor: colors.border }]}
               >
                 <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-                  {service.imageUrl ? (
-                    <Image
-                      source={{ uri: service.imageUrl }}
-                      style={{
-                        width: 56,
-                        height: 56,
-                        borderRadius: 12,
-                        marginRight: 10,
-                        backgroundColor: '#FBF7F2',
-                      }}
-                    />
-                  ) : (
-                    <View
-                      style={{
-                        width: 56,
-                        height: 56,
-                        borderRadius: 12,
-                        marginRight: 10,
-                        backgroundColor: '#FBF7F2',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                      }}
-                    >
-                      <MaterialIcons name="spa" size={24} color={colors.primary} />
-                    </View>
-                  )}
+                  <Image
+                    source={getServiceImageSource(service)}
+                    style={{
+                      width: 56,
+                      height: 56,
+                      borderRadius: 12,
+                      marginRight: 10,
+                      backgroundColor: '#FBF7F2',
+                    }}
+                  />
                   <View style={{ flex: 1, marginRight: 10 }}>
                     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 4 }}>
                       <Text style={[styles.proServiceTitle, { color: colors.textPrimary }]}>{service.title}</Text>
@@ -1587,7 +1561,7 @@ const ProviderFeed = () => {
           const loaded: any[] = [];
           snapshot.forEach((docSnap) => {
             const data = docSnap.data();
-            const resolvedProdImg = resolveItemImageUrl(data) || '';
+            const resolvedProdImg = resolveItemImageUrl(data);
             const isPaused = data.isActive === false || data.paused === true;
             const cleanItemPrice =
               typeof data.price === 'number'
@@ -1602,7 +1576,7 @@ const ProviderFeed = () => {
               price: cleanItemPrice,
               stock: Number(data.stock) || 0,
               imageUrl: resolvedProdImg,
-              image: resolvedProdImg,
+              image: resolvedProdImg ?? '',
               images:
                 Array.isArray(data.images) && data.images.filter(Boolean).length > 0
                   ? data.images.filter(Boolean)
@@ -1692,9 +1666,9 @@ const ProviderFeed = () => {
     try {
       setIsSubmittingEdit(true);
       const currentUid = auth.currentUser?.uid || user?.uid || '';
-      let finalImageUrl = initialEditImageUrl || '';
+      let finalImageUrl: string | null = initialEditImageUrl || null;
       if (editImageUri === null) {
-        finalImageUrl = '';
+        finalImageUrl = null;
       } else if (editImageUri !== initialEditImageUrl) {
         setIsUploadingEditImage(true);
         try {
@@ -1712,7 +1686,7 @@ const ProviderFeed = () => {
         stock: newStockNum,
         category: editCategory || 'General',
         imageUrl: finalImageUrl,
-        image: finalImageUrl,
+        image: finalImageUrl ?? '',
         images: finalImageUrl ? [finalImageUrl] : [],
         updatedAt: serverTimestamp(),
       });
@@ -1792,22 +1766,7 @@ const ProviderFeed = () => {
                   ]}
                 >
                   <View style={{ flexDirection: 'row', gap: 12 }}>
-                    {resolveItemImageUrl(item) ? (
-                      <Image source={{ uri: resolveItemImageUrl(item)! }} style={styles.storeProductImg} />
-                    ) : (
-                      <View
-                        style={[
-                          styles.storeProductImg,
-                          {
-                            backgroundColor: '#FBF7F2',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                          },
-                        ]}
-                      >
-                        <MaterialIcons name="shopping-bag" size={28} color={colors.textSecondary} />
-                      </View>
-                    )}
+                    <Image source={getProductImageSource(item)} style={styles.storeProductImg} />
 
                     <View style={{ flex: 1, justifyContent: 'space-between' }}>
                       <View>
