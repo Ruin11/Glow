@@ -16,6 +16,7 @@ import {
 } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import * as ImagePicker from 'expo-image-picker';
 import QRCode from 'react-native-qrcode-svg';
 import { useRole } from '../../context/RoleContext';
@@ -753,7 +754,7 @@ const ConsumerProfile = () => {
       console.warn('Error al guardar CBU en Firestore:', e);
     }
     setCbuModalVisible(false);
-    Alert.alert('✨ ¡Datos Guardados!', `Tu CBU/CVU (${cbuAlias.trim()}) ha sido registrado para reembolsos y devoluciones.`);
+    Alert.alert('✨ ¡Datos Guardados!', 'Tu Cuenta AFIP y MP fue registrada correctamente.');
   };
 
   const handleWhatsAppPress = (professionalName: string, serviceName: string, phone?: string) => {
@@ -876,22 +877,24 @@ const ConsumerProfile = () => {
         </TouchableOpacity>
       </View>
 
-      {/* CBU/CVU de Reembolso del Cliente */}
+      {/* Cuenta de Reembolso del Cliente */}
       <View style={{ paddingHorizontal: 16, marginTop: 16, gap: 10 }}>
         <TouchableOpacity
           style={[styles.cbuRow, { backgroundColor: colors.cardBackground, borderColor: colors.border }]}
           onPress={() => setCbuModalVisible(true)}
         >
-          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-            <MaterialIcons name="account-balance" size={22} color={colors.primary} />
-            <View style={{ marginLeft: 12 }}>
-              <Text style={[styles.themeRowTitle, { color: colors.textPrimary }]}>Mi CBU / CVU de Reembolso</Text>
-              <Text style={[styles.themeRowSub, { color: colors.textSecondary }]}>
-                {cbuAlias ? `${bankName}: ${cbuAlias}` : 'Configura tu alias para devoluciones'}
+          <View style={{ flexDirection: 'row', alignItems: 'center', flex: 1, flexShrink: 1, marginRight: 8 }}>
+            <MaterialIcons name="account-balance" size={22} color={colors.primary} style={{ flexShrink: 0 }} />
+            <View style={{ marginLeft: 12, flex: 1, flexShrink: 1 }}>
+              <Text style={[styles.themeRowTitle, { color: colors.textPrimary, flexShrink: 1 }]}>
+                Cuenta AFIP y MP
+              </Text>
+              <Text style={[styles.themeRowSub, { color: colors.textSecondary, flexShrink: 1 }]}>
+                {cbuAlias ? 'Datos de devolución configurados' : 'Configurá tus datos para devoluciones'}
               </Text>
             </View>
           </View>
-          <MaterialIcons name="chevron-right" size={24} color={colors.textSecondary} />
+          <MaterialIcons name="chevron-right" size={24} color={colors.textSecondary} style={{ flexShrink: 0 }} />
         </TouchableOpacity>
       </View>
 
@@ -2014,8 +2017,8 @@ const ProfessionalProfileView = () => {
 
     setCbuModalVisible(false);
     Alert.alert(
-      '✨ ¡Cuenta de Cobro Guardada!',
-      `Datos de cobro actualizados para ${holderName} (${bankName}: ${cbuAlias.trim()}). Recordá escanear el código QR del cliente al finalizar el turno para validar la asistencia.`,
+      '✨ ¡Cuenta Guardada!',
+      'Datos de tu Cuenta AFIP y MP actualizados correctamente. Recordá escanear el código QR del cliente al finalizar el turno para validar la asistencia.',
       [{ text: 'Entendido' }]
     );
   };
@@ -2425,24 +2428,12 @@ const ProfessionalProfileView = () => {
                     name="receipt-long"
                     size={18}
                     color={colors.textPrimary}
-                    style={{ marginRight: 6 }}
+                    style={{ flexShrink: 0 }}
                   />
                   <Text
                     style={[styles.cbuCardBtnText, { color: colors.textPrimary }]}
                   >
-                    Configuración Fiscal AFIP & Cuenta MP / CVU
-                    {(() => {
-                      const cleanCvu = (
-                        (userData as any)?.mpAliasCvu ||
-                        (userData as any)?.mpAliasOrCvu ||
-                        (userData as any)?.fiscalData?.cvu ||
-                        (userData as any)?.fiscalSettings?.mpAliasCvu ||
-                        userData?.cbuAlias ||
-                        cbuAlias ||
-                        ''
-                      ).trim();
-                      return cleanCvu ? ` • ${cleanCvu}` : '';
-                    })()}
+                    Cuenta AFIP y MP
                   </Text>
                 </TouchableOpacity>
               </View>
@@ -4035,7 +4026,7 @@ const ProviderProfile = () => {
         </View>
       </View>
 
-      {/* TARJETA UNIFICADA: CONFIGURACIÓN FISCAL AFIP & CUENTA MP / CVU */}
+      {/* TARJETA UNIFICADA: CUENTA AFIP Y MP */}
       <View style={{ paddingHorizontal: 16, marginTop: 16 }}>
         <View
           style={[
@@ -4047,11 +4038,11 @@ const ProviderProfile = () => {
             },
           ]}
         >
-          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8, marginBottom: 10 }}>
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flex: 1, marginRight: 8 }}>
-              <MaterialIcons name="receipt-long" size={22} color={colors.primary} />
+          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8, marginBottom: 10 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flex: 1, flexShrink: 1, marginRight: 8 }}>
+              <MaterialIcons name="receipt-long" size={22} color={colors.primary} style={{ flexShrink: 0 }} />
               <Text style={[styles.fiscalBoxTitle, { color: colors.textPrimary, flex: 1, flexShrink: 1 }]}>
-                Configuración Fiscal AFIP & Cuenta MP / CVU
+                Cuenta AFIP y MP
               </Text>
             </View>
             <View
@@ -4084,10 +4075,10 @@ const ProviderProfile = () => {
             </View>
           </View>
 
-          <Text style={{ fontSize: 12, color: colors.textSecondary, lineHeight: 17, marginBottom: 10 }}>
+          <Text style={{ fontSize: 12, color: colors.textSecondary, lineHeight: 17, marginBottom: 10, width: '100%', flexShrink: 1 }}>
             {mpConnected
               ? 'Tu cuenta de Mercado Pago y datos fiscales están activos. El pago de tus compradores ingresa de forma directa y segura a tu cuenta.'
-              : 'Vinculá tu cuenta de Mercado Pago para recibir cobros directos de forma segura, y completá tus datos fiscales o CVU cuando lo desees.'}
+              : 'Vinculá tu Cuenta AFIP y MP para recibir cobros directos de forma segura.'}
           </Text>
 
           <View style={[styles.fiscalInfoGrid, { marginBottom: 12 }]}>
@@ -4126,6 +4117,7 @@ const ProviderProfile = () => {
                 marginTop: 4,
                 marginBottom: 0,
                 paddingVertical: 11,
+                paddingHorizontal: 16,
               },
             ]}
             onPress={() => router.push('/seller/fiscal-settings' as any)}
@@ -4134,21 +4126,10 @@ const ProviderProfile = () => {
               name="receipt-long"
               size={18}
               color="#FFFFFF"
-              style={{ marginRight: 6 }}
+              style={{ flexShrink: 0 }}
             />
             <Text style={[styles.confirmWithdrawText, { fontSize: 13 }]}>
-              Configuración Fiscal AFIP & Cuenta MP / CVU
-              {(() => {
-                const cleanSellerCvu = (
-                  (userData as any)?.mpAliasCvu ||
-                  (userData as any)?.mpAliasOrCvu ||
-                  (userData as any)?.fiscalData?.cvu ||
-                  (userData as any)?.fiscalSettings?.mpAliasCvu ||
-                  userData?.cbuAlias ||
-                  ''
-                ).trim();
-                return cleanSellerCvu ? ` • ${cleanSellerCvu}` : '';
-              })()}
+              Cuenta AFIP y MP
             </Text>
           </TouchableOpacity>
         </View>
@@ -4522,16 +4503,22 @@ const ProviderProfile = () => {
 
 export default function ProfileScreen() {
   const { activeMode } = useRole();
+  const { colors } = useTheme();
 
-  if (activeMode === 'seller') {
-    return <ProviderProfile />;
-  }
-
-  if (activeMode === 'professional') {
-    return <ProfessionalProfileView />;
-  }
-
-  return <ConsumerProfile />;
+  return (
+    <SafeAreaView
+      edges={['bottom', 'left', 'right']}
+      style={{ flex: 1, backgroundColor: colors.background }}
+    >
+      {activeMode === 'seller' ? (
+        <ProviderProfile />
+      ) : activeMode === 'professional' ? (
+        <ProfessionalProfileView />
+      ) : (
+        <ConsumerProfile />
+      )}
+    </SafeAreaView>
+  );
 }
 
 const styles = StyleSheet.create({
@@ -4539,10 +4526,12 @@ const styles = StyleSheet.create({
   headerCard: {
     alignItems: 'center',
     paddingVertical: 24,
+    paddingHorizontal: 16,
     marginHorizontal: 16,
     marginTop: 16,
     borderRadius: 20,
     borderWidth: 1,
+    overflow: 'hidden',
   },
   avatarRow: {
     position: 'relative',
@@ -4599,30 +4588,40 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    padding: 16,
+    gap: 8,
+    paddingVertical: 14,
+    paddingHorizontal: 16,
     borderRadius: 16,
     borderWidth: 1,
+    overflow: 'hidden',
   },
 
   themeRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    padding: 16,
+    gap: 8,
+    paddingVertical: 14,
+    paddingHorizontal: 16,
     borderRadius: 16,
     borderWidth: 1,
+    overflow: 'hidden',
   },
   themeRowLeft: {
     flexDirection: 'row',
     alignItems: 'center',
+    flex: 1,
+    flexShrink: 1,
   },
   themeRowTitle: {
     fontSize: 15,
     fontWeight: 'bold',
+    flexShrink: 1,
   },
   themeRowSub: {
     fontSize: 12,
     marginTop: 2,
+    flexShrink: 1,
   },
 
   qrCodeContainer: {
@@ -4632,6 +4631,7 @@ const styles = StyleSheet.create({
     padding: 20,
     borderRadius: 20,
     borderWidth: 1,
+    overflow: 'hidden',
   },
   qrHeaderRow: {
     flexDirection: 'row',
@@ -4700,17 +4700,19 @@ const styles = StyleSheet.create({
 
   walletBox: {
     borderRadius: 16,
-    padding: 20,
+    padding: 18,
     marginBottom: 16,
     borderWidth: 1,
     alignItems: 'center',
+    overflow: 'hidden',
   },
   walletTitle: { fontSize: 12, textTransform: 'uppercase', fontWeight: 'bold', marginBottom: 4 },
   walletAmount: { fontSize: 32, fontWeight: '900', marginBottom: 4 },
-  walletSub: { fontSize: 12, textAlign: 'center', marginBottom: 16 },
+  walletSub: { fontSize: 12, textAlign: 'center', marginBottom: 16, width: '100%' },
 
   walletActionRow: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     gap: 10,
     width: '100%',
   },
@@ -4719,26 +4721,37 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
+    gap: 6,
     paddingVertical: 12,
+    paddingHorizontal: 14,
     borderRadius: 12,
+    overflow: 'hidden',
   },
   withdrawCardBtnText: {
     color: '#FFFFFF',
     fontWeight: 'bold',
     fontSize: 13,
+    flexShrink: 1,
+    textAlign: 'center',
   },
   cbuCardBtn: {
     flex: 1,
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
     justifyContent: 'center',
+    gap: 6,
     paddingVertical: 12,
+    paddingHorizontal: 16,
     borderRadius: 12,
     borderWidth: 1,
+    overflow: 'hidden',
   },
   cbuCardBtnText: {
     fontWeight: 'bold',
     fontSize: 13,
+    flexShrink: 1,
+    textAlign: 'center',
   },
 
   actionBtnPrimary: {
@@ -4893,14 +4906,24 @@ const styles = StyleSheet.create({
   },
   confirmWithdrawBtn: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
     justifyContent: 'center',
+    gap: 6,
     paddingVertical: 14,
+    paddingHorizontal: 16,
     borderRadius: 12,
     marginTop: 8,
     marginBottom: 10,
+    overflow: 'hidden',
   },
-  confirmWithdrawText: { color: '#FFFFFF', fontWeight: 'bold', fontSize: 15 },
+  confirmWithdrawText: {
+    color: '#FFFFFF',
+    fontWeight: 'bold',
+    fontSize: 15,
+    flexShrink: 1,
+    textAlign: 'center',
+  },
   modalCloseBtn: { paddingVertical: 12, alignItems: 'center' },
   modalCloseText: { fontSize: 15 },
 

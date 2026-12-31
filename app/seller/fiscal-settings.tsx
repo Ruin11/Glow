@@ -13,6 +13,7 @@ import {
 } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import * as WebBrowser from 'expo-web-browser';
 import { doc, getDoc, setDoc, serverTimestamp } from 'firebase/firestore';
 import { useTheme } from '../../context/ThemeContext';
@@ -269,9 +270,12 @@ export default function SellerFiscalSettingsScreen() {
     (mpAccountId ? `Cuenta #${mpAccountId.slice(-6)}` : 'Cuenta verificada de Mercado Pago');
 
   return (
-    <View style={[styles.container, { backgroundColor: colors.background }]}>
+    <SafeAreaView
+      edges={['bottom', 'left', 'right']}
+      style={[styles.container, { backgroundColor: colors.background }]}
+    >
       <GlobalHeader
-        title="Configuración Fiscal & Cuenta MP"
+        title="Cuenta AFIP y MP"
         showBack
         onBackPress={handleCloseFiscalScreen}
       />
@@ -287,13 +291,13 @@ export default function SellerFiscalSettingsScreen() {
         <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
           {/* Banner Informativo */}
           <View style={[styles.infoBanner, { backgroundColor: colors.primarySoft, borderColor: colors.primary }]}>
-            <MaterialIcons name="account-balance-wallet" size={24} color={colors.primary} style={{ marginRight: 12 }} />
-            <View style={{ flex: 1 }}>
+            <MaterialIcons name="account-balance-wallet" size={24} color={colors.primary} style={{ marginRight: 12, flexShrink: 0 }} />
+            <View style={{ flex: 1, flexShrink: 1 }}>
               <Text style={[styles.infoBannerTitle, { color: colors.primary }]}>
-                Vinculación Mercado Pago & Datos Fiscales AFIP
+                Cuenta AFIP y MP
               </Text>
               <Text style={[styles.infoBannerSub, { color: colors.textSecondary }]}>
-                Vinculá tu cuenta de Mercado Pago para recibir cobros directos de forma segura, y completá tus datos fiscales o CVU cuando lo desees.
+                Vinculá tu cuenta de Mercado Pago para recibir cobros directos de forma segura y gestioná tus datos fiscales cuando lo desees.
               </Text>
             </View>
           </View>
@@ -548,7 +552,7 @@ export default function SellerFiscalSettingsScreen() {
           </View>
         </ScrollView>
       )}
-    </View>
+    </SafeAreaView>
   );
 }
 
@@ -566,7 +570,8 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   content: {
-    padding: 16,
+    paddingHorizontal: 16,
+    paddingTop: 16,
     paddingBottom: 100,
   },
   infoBanner: {
@@ -582,10 +587,12 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: 'bold',
     marginBottom: 2,
+    flexShrink: 1,
   },
   infoBannerSub: {
     fontSize: 12,
     lineHeight: 17,
+    flexShrink: 1,
   },
   successBanner: {
     flexDirection: 'row',
@@ -594,14 +601,17 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     borderWidth: 1.5,
     marginBottom: 14,
+    overflow: 'hidden',
   },
   successTitle: {
     fontSize: 13,
     fontWeight: 'bold',
     marginBottom: 2,
+    flexShrink: 1,
   },
   successSub: {
     fontSize: 11,
+    flexShrink: 1,
   },
   errorBanner: {
     flexDirection: 'row',
@@ -610,25 +620,29 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     borderWidth: 1.5,
     marginBottom: 14,
+    overflow: 'hidden',
   },
   errorTitle: {
     fontSize: 13,
     fontWeight: 'bold',
     color: '#B91C1C',
     marginBottom: 2,
+    flexShrink: 1,
   },
   errorSub: {
     fontSize: 11,
     color: '#991B1B',
+    flexShrink: 1,
   },
   formCard: {
     borderRadius: 16,
     borderWidth: 1,
-    padding: 18,
+    padding: 16,
     overflow: 'hidden',
   },
   sectionHeaderRow: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: 8,
@@ -638,23 +652,29 @@ const styles = StyleSheet.create({
     fontSize: 15,
     fontWeight: 'bold',
     marginBottom: 14,
+    flexShrink: 1,
   },
   oauthPrimaryBtn: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
     justifyContent: 'center',
     paddingVertical: 13,
     paddingHorizontal: 16,
     borderRadius: 12,
     marginBottom: 16,
+    overflow: 'hidden',
   },
   oauthPrimaryBtnText: {
     color: '#FFFFFF',
     fontSize: 14,
     fontWeight: '800',
+    flexShrink: 1,
+    textAlign: 'center',
   },
   oauthConnectedCard: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
     justifyContent: 'space-between',
     padding: 12,
@@ -662,6 +682,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     marginBottom: 16,
     gap: 8,
+    overflow: 'hidden',
   },
   inputGroup: {
     marginBottom: 16,

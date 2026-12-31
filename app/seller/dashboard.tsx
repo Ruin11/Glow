@@ -15,6 +15,7 @@ import {
   Image,
 } from 'react-native';
 import { MaterialIcons } from '@expo/vector-icons';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { collection, query, where, onSnapshot, doc, updateDoc, serverTimestamp } from 'firebase/firestore';
 import { useTheme } from '../../context/ThemeContext';
@@ -757,7 +758,7 @@ export default function SellerDashboardScreen() {
   };
 
   return (
-    <View style={[styles.container, { backgroundColor: colors.background }]}>
+    <SafeAreaView edges={['bottom', 'left', 'right']} style={[styles.container, { backgroundColor: colors.background }]}>
       <GlobalHeader title="Panel Vendedor" />
 
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
@@ -1116,26 +1117,30 @@ export default function SellerDashboardScreen() {
             style={[styles.quickBtn, { backgroundColor: colors.cardBackground, borderColor: colors.border }]}
             onPress={() => router.push('/plans' as any)}
           >
-            <MaterialIcons name="verified" size={22} color="#009EE3" />
-            <View style={{ flex: 1, marginLeft: 12 }}>
+            <MaterialIcons name="verified" size={22} color="#009EE3" style={{ flexShrink: 0 }} />
+            <View style={{ flex: 1, flexShrink: 1 }}>
               <Text style={[styles.quickBtnTitle, { color: colors.textPrimary }]}>Planes Unificados Noon</Text>
               <Text style={[styles.quickBtnSub, { color: colors.textSecondary }]}>
                 Plan Pro ($19.900/mes • 8%) o Plan Integral ($34.900/mes • 5% en Servicios y Market)
               </Text>
             </View>
-            <MaterialIcons name="chevron-right" size={24} color={colors.textSecondary} />
+            <MaterialIcons name="chevron-right" size={24} color={colors.textSecondary} style={{ flexShrink: 0 }} />
           </TouchableOpacity>
 
           <TouchableOpacity
             style={[styles.quickBtn, { backgroundColor: colors.cardBackground, borderColor: colors.border }]}
             onPress={() => router.push('/seller/fiscal-settings' as any)}
           >
-            <MaterialIcons name="receipt-long" size={22} color={colors.primary} />
-            <View style={{ flex: 1, marginLeft: 12 }}>
-              <Text style={[styles.quickBtnTitle, { color: colors.textPrimary }]}>Configuración Fiscal AFIP & Cuenta MP / CVU</Text>
-              <Text style={[styles.quickBtnSub, { color: colors.textSecondary }]}>Razón Social, CUIT, Alias/CVU e Integración Mercado Pago</Text>
+            <MaterialIcons name="receipt-long" size={22} color={colors.primary} style={{ flexShrink: 0 }} />
+            <View style={{ flex: 1, flexShrink: 1 }}>
+              <Text style={[styles.quickBtnTitle, { color: colors.textPrimary }]}>
+                Cuenta AFIP y MP
+              </Text>
+              <Text style={[styles.quickBtnSub, { color: colors.textSecondary }]}>
+                Razón Social, CUIT e integración con Mercado Pago
+              </Text>
             </View>
-            <MaterialIcons name="chevron-right" size={24} color={colors.textSecondary} />
+            <MaterialIcons name="chevron-right" size={24} color={colors.textSecondary} style={{ flexShrink: 0 }} />
           </TouchableOpacity>
         </View>
       </ScrollView>
@@ -1504,7 +1509,7 @@ export default function SellerDashboardScreen() {
           ) : null}
         </View>
       </Modal>
-    </View>
+    </SafeAreaView>
   );
 }
 
@@ -1523,6 +1528,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+    flexWrap: 'wrap',
     gap: 8,
     marginBottom: 8,
   },
@@ -1583,6 +1589,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+    flexWrap: 'wrap',
     gap: 8,
     marginBottom: 10,
   },
@@ -1649,6 +1656,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+    flexWrap: 'wrap',
     gap: 8,
     marginBottom: 6,
   },
@@ -1817,17 +1825,22 @@ const styles = StyleSheet.create({
   quickBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    padding: 16,
+    gap: 12,
+    paddingVertical: 14,
+    paddingHorizontal: 16,
     borderRadius: 14,
     borderWidth: 1,
+    overflow: 'hidden',
   },
   quickBtnTitle: {
     fontSize: 15,
     fontWeight: 'bold',
+    flexShrink: 1,
   },
   quickBtnSub: {
     fontSize: 12,
     marginTop: 2,
+    flexShrink: 1,
   },
 
   modalBg: { flex: 1, justifyContent: 'flex-end' },
